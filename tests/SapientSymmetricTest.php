@@ -6,6 +6,7 @@ use GuzzleHttp\Psr7\Response;
 use ParagonIE\ConstantTime\Base64UrlSafe;
 use ParagonIE\Sapient\Adapter\Guzzle;
 use ParagonIE\Sapient\Exception\InvalidMessageException;
+use PHPUnit\Framework\Attributes\Before;
 use ParagonIE\Sapient\CryptographyKeys\{
     SharedAuthenticationKey,
     SharedEncryptionKey
@@ -54,6 +55,7 @@ class SapientSymmetricTest extends TestCase
      * Setup the class properties
      * @before
      */
+    #[Before]
     public function before()
     {
         $this->sapient = new Sapient(new Guzzle());

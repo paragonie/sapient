@@ -1,6 +1,7 @@
 <?php
 namespace ParagonIE\Sapient\UnitTests\Adapter;
 
+use PHPUnit\Framework\Attributes\Before;
 use GuzzleHttp\Psr7\{
     Request,
     Response
@@ -55,6 +56,7 @@ class GuzzleTest extends TestCase
      * Populate the methods.
      * @before
      */
+    #[Before]
     public function before()
     {
         if (!\class_exists('GuzzleHttp\Client')) {
@@ -136,6 +138,9 @@ class GuzzleTest extends TestCase
      */
     public function testStringToStream()
     {
-        $this->assertInstanceOf(StreamInterface::class, $this->adapter->stringToStream('test'));
+        $body = "signed\0body";
+        $stream = $this->adapter->stringToStream($body);
+        $this->assertInstanceOf(StreamInterface::class, $stream);
+        $this->assertSame($body, $stream->getContents());
     }
 }
