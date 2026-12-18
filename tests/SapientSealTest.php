@@ -5,6 +5,7 @@ use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use ParagonIE\ConstantTime\Base64UrlSafe;
 use ParagonIE\Sapient\Adapter\Guzzle;
+use PHPUnit\Framework\Attributes\Before;
 use ParagonIE\Sapient\CryptographyKeys\{
     SealingPublicKey,
     SealingSecretKey
@@ -37,6 +38,7 @@ class SapientSealTest extends TestCase
      * Setup the class properties
      * @before
      */
+    #[Before]
     public function before()
     {
         $this->sapient = new Sapient(new Guzzle());

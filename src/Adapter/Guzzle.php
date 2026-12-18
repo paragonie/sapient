@@ -5,9 +5,9 @@ namespace ParagonIE\Sapient\Adapter;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\{
     Request,
-    Response
+    Response,
+    Utils
 };
-use function GuzzleHttp\Psr7\stream_for;
 use ParagonIE\ConstantTime\Base64UrlSafe;
 use ParagonIE\Sapient\Exception\{
     InvalidMessageException
@@ -581,18 +581,10 @@ class Guzzle implements AdapterInterface, ConvenienceInterface
      *
      * @param string $input
      * @return StreamInterface
-     * @throws \TypeError
-     *
-     * @psalm-suppress DeprecatedFunction
      */
     public function stringToStream(string $input): StreamInterface
     {
-        /** @var StreamInterface|null $stream */
-        $stream = stream_for($input);
-        if (!($stream instanceof StreamInterface)) {
-            throw new \TypeError('Could not convert string to a stream');
-        }
-        return $stream;
+        return Utils::streamFor($input);
     }
 
     /**

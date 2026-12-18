@@ -1,6 +1,7 @@
 <?php
 namespace ParagonIE\Sapient\UnitTests;
 
+use PHPUnit\Framework\Attributes\Before;
 use ParagonIE\Sapient\CryptographyKeys\{
     SealingPublicKey,
     SealingSecretKey
@@ -29,6 +30,7 @@ class KeyExchangeTest extends TestCase
      * Setup the class properties
      * @before
      */
+    #[Before]
     public function before()
     {
         $this->clientSealSecret = SealingSecretKey::generate();

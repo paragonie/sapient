@@ -2,6 +2,7 @@
 namespace ParagonIE\Sapient\UnitTests\Adapter;
 
 use ParagonIE\Sapient\Adapter\Generic\Adapter;
+use PHPUnit\Framework\Attributes\Before;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\StreamInterface;
 
@@ -13,6 +14,7 @@ class GenericTest extends TestCase
      * Populate the methods.
      * @before
      */
+    #[Before]
     public function before()
     {
         $this->adapter = new Adapter();
